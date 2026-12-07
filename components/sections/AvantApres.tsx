@@ -4,14 +4,14 @@ import BeforeAfter from "@/components/ui/BeforeAfter";
 
 const PAIRS = [
   {
-    title: "Pavage d'une cour couverte — 65 m²",
+    title: "Réalisation d'une allée carrossable en pavé autobloquant de 65 m²",
     before: {
       src: "/images/realisations/marina-cour-avant.jpg",
-      alt: "Cour couverte en gravier avant pavage",
+      alt: "Sol en gravier avant la création de l'allée carrossable",
     },
     after: {
       src: "/images/realisations/marina-cour-apres.jpg",
-      alt: "Cour couverte pavée après aménagement par Jean Ba",
+      alt: "Allée carrossable de 65 m² en pavé autobloquant réalisée par Jean Ba",
     },
   },
   {
@@ -26,18 +26,18 @@ const PAIRS = [
     },
   },
   {
-    title: "Création de plage de piscine",
+    title: "Réalisation d'une terrasse sur plots (Roveira)",
     before: {
       src: "/images/realisations/piscine-avant.jpg",
-      alt: "Contour de piscine avant aménagement",
+      alt: "Contour de piscine avant la pose de la terrasse",
     },
     after: {
       src: "/images/realisations/piscine-apres.jpg",
-      alt: "Plage de piscine carrelée après aménagement",
+      alt: "Terrasse sur plots autour de la piscine, réalisée par Jean Ba",
     },
   },
   {
-    title: "Remise en état & entretien de jardin",
+    title: "Remise en état",
     before: {
       src: "/images/realisations/jardin-avant.jpg",
       alt: "Jardin avant entretien",

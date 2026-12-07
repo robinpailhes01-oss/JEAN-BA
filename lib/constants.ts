@@ -165,8 +165,8 @@ export const REALISATIONS: Realisation[] = [
   },
   {
     src: "/images/realisations/marina-cour-apres.jpg",
-    alt: "Cour couverte pavée de 65 m² aménagée par Jean Ba dans le Gard",
-    title: "Pavage de cour couverte",
+    alt: "Allée carrossable de 65 m² en pavé autobloquant réalisée par Jean Ba dans le Gard",
+    title: "Allée carrossable en pavé autobloquant",
     category: "Terrasse",
     span: "tall",
   },
@@ -267,8 +267,8 @@ export const TESTIMONIALS: Testimonial[] = [
  * Si l'utilisateur réduit les animations ou économise ses données, la photo reste affichée.
  */
 export const HERO_VIDEO = {
-  desktop: "/videos/hero-1080.mp4",
-  mobile: "/videos/hero-720.mp4",
+  desktop: "/videos/hero-film-1080.mp4",
+  mobile: "/videos/hero-film-720.mp4",
 } as const;
 
 /**
@@ -277,15 +277,15 @@ export const HERO_VIDEO = {
  * idéalement moins de 25 Mo). Tant qu'il est absent, la section n'est pas affichée.
  */
 export const HOME_VIDEO = {
-  src: "/videos/jean-ba-aimargues.mp4",
-  poster: "/videos/jean-ba-aimargues-poster.jpg",
+  src: "/videos/jean-ba-film.mp4",
+  poster: "/videos/jean-ba-film-poster.jpg",
   label: "Sur le terrain",
   title: "Jean Ba,",
   titleAccent: "au travail",
   description:
-    "Un chantier à Aimargues, de la préparation à la finition : une terrasse sur plots autour d'une piscine.",
+    "Un chantier de A à Z : du terrassement aux dernières plantations, la création complète d'un extérieur autour d'une piscine.",
   ariaLabel:
-    "Vidéo d'un chantier de terrasse sur plots autour d'une piscine, réalisé par Jean Ba Paysagiste",
+    "Film d'un chantier complet, du terrassement au jardin terminé autour d'une piscine, réalisé par Jean Ba Paysagiste",
 } as const;
 
 /** Communes desservies — référencement local (autour de Lunel, entre Gard et Hérault). */
