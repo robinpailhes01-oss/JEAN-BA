@@ -12,6 +12,7 @@ import {
 import { Check, PencilRuler, Sprout, Scissors } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SERVICES } from "@/lib/constants";
+import StepVideo from "@/components/ui/StepVideo";
 
 const ICONS: Record<string, LucideIcon> = {
   conception: PencilRuler,
@@ -19,7 +20,14 @@ const ICONS: Record<string, LucideIcon> = {
   entretien: Scissors,
 };
 
-const IMAGES: Record<string, { src: string; alt: string }> = {
+type Visual = {
+  src: string;
+  alt: string;
+  /** Vidéo verticale qui remplace l'image (la photo reste le repli). */
+  video?: { src: string; poster: string };
+};
+
+const IMAGES: Record<string, Visual> = {
   conception: {
     src: "/images/realisations/jardin-avant.jpg",
     alt: "Terrain avant aménagement — l'étude commence ici",
@@ -30,7 +38,11 @@ const IMAGES: Record<string, { src: string; alt: string }> = {
   },
   entretien: {
     src: "/images/realisations/olivier-nuage-apres.jpg",
-    alt: "Olivier taillé en nuage, entretien soigné",
+    alt: "Vidéo de l'équipe Jean Ba en intervention d'entretien d'espaces verts à Lunel",
+    video: {
+      src: "/videos/entretien-lunel.mp4",
+      poster: "/videos/entretien-lunel-poster.jpg",
+    },
   },
 };
 
@@ -155,14 +167,23 @@ function StickyDesktop() {
                     }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <Image
-                      src={step.img.src}
-                      alt={step.img.alt}
-                      fill
-                      sizes="40vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/40 to-transparent" />
+                    {step.img.video ? (
+                      <StepVideo
+                        src={step.img.video.src}
+                        poster={step.img.video.poster}
+                        label={step.img.alt}
+                        active={i === active}
+                      />
+                    ) : (
+                      <Image
+                        src={step.img.src}
+                        alt={step.img.alt}
+                        fill
+                        sizes="40vw"
+                        className="object-cover"
+                      />
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-dark/40 to-transparent" />
                   </motion.div>
                 ))}
                 {/* Étiquette d'étape sur l'image */}
@@ -235,16 +256,28 @@ function StackedMobile() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-card">
-                <Image
-                  src={step.img.src}
-                  alt={step.img.alt}
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/45 to-transparent" />
-                <span className="absolute left-4 top-4 font-display text-5xl font-medium text-cream/90">
+              <div
+                className={`relative overflow-hidden rounded-3xl shadow-card ${
+                  step.img.video ? "aspect-[4/5]" : "aspect-[4/3]"
+                }`}
+              >
+                {step.img.video ? (
+                  <StepVideo
+                    src={step.img.video.src}
+                    poster={step.img.video.poster}
+                    label={step.img.alt}
+                  />
+                ) : (
+                  <Image
+                    src={step.img.src}
+                    alt={step.img.alt}
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                  />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-dark/45 to-transparent" />
+                <span className="pointer-events-none absolute left-4 top-4 font-display text-5xl font-medium text-cream/90">
                   0{i + 1}
                 </span>
               </div>
