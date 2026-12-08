@@ -30,11 +30,19 @@ type Visual = {
 const IMAGES: Record<string, Visual> = {
   conception: {
     src: "/images/realisations/jardin-avant.jpg",
-    alt: "Terrain avant aménagement — l'étude commence ici",
+    alt: "Vidéo d'un chantier Jean Ba, de l'étude du terrain à la terrasse et au jardin terminés",
+    video: {
+      src: "/videos/conception-muldec.mp4",
+      poster: "/videos/conception-muldec-poster.jpg",
+    },
   },
   creation: {
     src: "/images/realisations/piscine-apres.jpg",
-    alt: "Aménagement réalisé : plage de piscine",
+    alt: "Vidéo de la pose d'une terrasse sur plots Roveira autour d'une piscine par Jean Ba",
+    video: {
+      src: "/videos/creation-roveira.mp4",
+      poster: "/videos/creation-roveira-poster.jpg",
+    },
   },
   entretien: {
     src: "/images/realisations/olivier-nuage-apres.jpg",

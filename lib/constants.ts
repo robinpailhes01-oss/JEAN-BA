@@ -102,7 +102,7 @@ export const SERVICES: Service[] = [
       "Taille raisonnée",
       "Tonte et entretien des gazons",
       "Désherbage manuel ou thermique et soin des massifs paysagers",
-      "Contrats d'entretien sur mesure",
+      "Contrats d'entretien sur mesure, particuliers et professionnels",
     ],
   },
 ];
